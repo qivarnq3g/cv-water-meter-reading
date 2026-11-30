@@ -127,4 +127,4 @@ python experiments/run_sample.py
 python -m pytest
 ```
 
-Lệnh đầu kiểm tra tệp cần thiết, ghép cặp dự đoán, 27 cấu hình E2, 54 ô quét lệch bước E4, hình báo cáo và cấu trúc bộ 14 slide. Mã băm các tệp được ghi vào `outputs/submission_check.json`. Notebook được kiểm tra riêng bằng Restart & Run All. Kiểm tra nguồn không thay thế việc xem bản PDF/slide, điền thông tin bìa hoặc xác nhận nộp Moodle.
+Lệnh đầu kiểm tra tệp cần thiết, ghép cặp dự đoán, 27 cấu hình E2, 54 ô quét lệch bước E4, hình báo cáo và cấu trúc bộ 15 slide. Mã băm các tệp được ghi vào `outputs/submission_check.json`. Notebook được kiểm tra riêng bằng Restart & Run All. Kiểm tra nguồn không thay thế việc xem bản PDF/slide, điền thông tin bìa hoặc xác nhận nộp Moodle.

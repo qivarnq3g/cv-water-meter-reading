@@ -4,14 +4,14 @@ Phúc trình bày cách phân tầng độ lăn, chứng cứ E1 và khảo sát
 
 ## Mạch trình bày theo slide
 
-| Slide trong PR #30 | Phần nói của Phúc | Thời lượng dự kiến |
+| Slide | Phần nói của Phúc | Thời lượng dự kiến |
 |---|---|---:|
 | 3 | Dữ liệu, thước đo và ba tầng | 60 giây |
-| 5 | E1 và kết quả trên ảnh thật | 90 giây |
-| 6 | E2 và cấu hình chọn trên dev_val | 60 giây |
+| 6 | E1 và kết quả trên ảnh thật | 90 giây |
+| 7 | E2 và cấu hình chọn trên dev_val | 60 giây |
 | Chuyển phần | Giới thiệu mục đích E3/E4 cho người tiếp theo | 30 giây |
 
-Đã đối chiếu lại bộ 14 slide tại commit `1da0593`: mười slide chính giữ số 1 tới 10, bốn slide dự phòng ở 11 tới 14. Phần Phúc vẫn dùng slide 3, 5, 6. Slide 6 hiện là bảng màu chín cấu hình tại ngưỡng 0,4, còn việc dò thêm ngưỡng dưới 0,4 nằm ở slide dự phòng 13.
+Bộ slide hiện có 15 trang: mười một slide chính từ 1 tới 11 (slide 5 về thách thức và cơ chế được thêm ngày 30/11), bốn slide dự phòng từ 12 tới 15. Phần Phúc dùng slide 3, 6, 7. Slide 7 là bảng màu chín cấu hình tại ngưỡng 0,4, còn việc dò thêm ngưỡng dưới 0,4 nằm ở slide dự phòng 14.
 
 Nguồn slide: [PR #30](https://github.com/qivarnq3g/cv-water-meter-reading/pull/30). Notebook đầy đủ E1 tới E4 ở [`notebooks/phuc_experiments.ipynb`](../notebooks/phuc_experiments.ipynb). Các bảng gốc đã có trên main.
 
@@ -23,7 +23,7 @@ Nguồn slide: [PR #30](https://github.com/qivarnq3g/cv-water-meter-reading/pull
 
 Cách đo vẫn có thể nhầm khoảng trống bên trong chữ số thành khe. Vì thế nhóm báo cáo giới hạn này và kiểm tra thêm bằng ảnh lăn tổng hợp ở E4.”
 
-## Lời nói cho slide 5
+## Lời nói cho slide 6
 
 “Trước hết xem baseline ở cùng vị trí chữ số cuối. Accuracy giảm từ 64,07% ở tầng nhẹ xuống 20,64% ở tầng nặng. Trong khi đó, trung bình accuracy của bốn vị trí đầu là 88,62% và 90,79%, không giảm tương ứng. Những chỉ báo về độ sáng và độ nét cũng không cho thấy tầng nặng tối hơn hoặc mờ hơn.
 
@@ -31,11 +31,11 @@ Kết quả này hỗ trợ nhận định khó khăn tập trung ở ô cuối 
 
 Phương pháp dải tuần hoàn tăng accuracy số cuối trên toàn tập từ 48,25% lên 54,45%, tức tăng 6,20 điểm phần trăm. Ở tầng nặng, mức tăng là 8,11 điểm phần trăm. Accuracy cả chuỗi tăng từ 37,15% lên 42,10%. Bốn số đầu giữ nguyên cách nhận dạng. KTC 95% của mức tăng toàn tập từ 4,42 tới 7,98 điểm phần trăm, McNemar p khoảng 1,1 nhân 10 mũ trừ 11. Riêng tầng nhẹ p khoảng 0,78, nên chưa có bằng chứng cải thiện. Tầng nặng vẫn chỉ đúng 28,75%, nên cần xét cả mức tăng và accuracy tuyệt đối.”
 
-## Lời nói cho slide 6
+## Lời nói cho slide 7
 
 “Để chọn tham số, nhóm thử 27 tổ hợp trên dev_val: ba bước bánh xe 54, 58, 62 pixel; ba bán kính dịch ngang 2, 6, 10 pixel; và ba ngưỡng nhãn 0,4, 0,5, 0,6.
 
-Tiêu chí chọn là accuracy số cuối trên toàn dev_val, không chọn theo kết quả eval. Trong lưới này, cấu hình 58 pixel, dịch ngang 6 pixel và ngưỡng 0,4 đạt cao nhất, 45,41%. Slide đang hiển thị chín ô tại ngưỡng 0,4; bảng đầy đủ 27 tổ hợp có trong notebook. Nếu hỏi vì sao chọn ngưỡng ở biên, dùng slide dự phòng 13: các mức 0,3, 0,2 và 0,1 thấp hơn 0,4 trong các mức đã thử.
+Tiêu chí chọn là accuracy số cuối trên toàn dev_val, không chọn theo kết quả eval. Trong lưới này, cấu hình 58 pixel, dịch ngang 6 pixel và ngưỡng 0,4 đạt cao nhất, 45,41%. Slide đang hiển thị chín ô tại ngưỡng 0,4; bảng đầy đủ 27 tổ hợp có trong notebook. Nếu hỏi vì sao chọn ngưỡng ở biên, dùng slide dự phòng 14: các mức 0,3, 0,2 và 0,1 thấp hơn 0,4 trong các mức đã thử.
 
 Ví dụ giữ hai tham số còn lại: dịch ngang từ 2 lên 6 cải thiện accuracy từ 37,64% lên 45,41%, nhưng tăng tiếp lên 10 giảm còn 43,45%. Dò rộng hơn không luôn tốt hơn vì có thêm cơ hội khớp nhầm. Đây là cách diễn giải phù hợp với số liệu, chưa phải một cơ chế đã được kiểm chứng riêng.
 
@@ -67,7 +67,7 @@ Nếu máy không có kernel phù hợp, dùng các bảng CSV và hình đã l�
 
 Các số liệu E1/E2 lấy từ [`summary.csv`](../experiments/phuc/results/summary.csv) và [`e2_grid.csv`](../experiments/phuc/results/e2_grid.csv). E3/E4 lấy từ [`e3_summary.csv`](../experiments/quang/results/e3_summary.csv), [`e4_curve.csv`](../experiments/quang/results/e4_curve.csv) và [`e3_e4_report.json`](../experiments/quang/results/e3_e4_report.json).
 
-Thống kê ghép cặp từ `experiments/quang/results/e3_predictions.csv`, theo công thức trong report/make_figures.py. KTC coi ảnh là đơn vị độc lập và chưa phản ánh biến thiên chọn tham số. Các phép so theo tầng chưa hiệu chỉnh nhiều kiểm định. Bốn slide dự phòng: 11 chiều quay, 12 ảnh tổng hợp, 13 ngưỡng nhãn, 14 sai số pha.
+Thống kê ghép cặp từ `experiments/quang/results/e3_predictions.csv`, theo công thức trong report/make_figures.py. KTC coi ảnh là đơn vị độc lập và chưa phản ánh biến thiên chọn tham số. Các phép so theo tầng chưa hiệu chỉnh nhiều kiểm định. Bốn slide dự phòng: 12 chiều quay, 13 ảnh tổng hợp, 14 ngưỡng nhãn, 15 sai số pha.
 
 ## Kết quả E4 bổ sung khi hỏi đáp
 

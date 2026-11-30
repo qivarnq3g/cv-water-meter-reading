@@ -65,16 +65,16 @@ def check(root):
         if bad:
             raise ValueError('Corrupt slide asset: ' + bad)
         slides = [p for p in archive.namelist() if re.fullmatch(r'ppt/slides/slide\d+\.xml', p)]
-        if len(slides) != 14:
-            raise ValueError('Expected the established 14-slide deck')
+        if len(slides) != 15:
+            raise ValueError('Expected the established 15-slide deck')
         for name in archive.namelist():
             if name.endswith('.xml'):
                 ET.fromstring(archive.read(name))
-        if 'Đúng một phần' not in archive.read('ppt/slides/slide9.xml').decode('utf-8-sig'):
-            raise ValueError('Slide 9 has no updated partial-support conclusion')
+        if not any('Đúng một phần' in archive.read(name).decode('utf-8-sig') for name in slides):
+            raise ValueError('Prediction slide has no updated partial-support conclusion')
     return {
         'source_checks': 'passed', 'samples': len(sample_labels), 'eval_images': 2000,
-        'e2_configurations': 27, 'e4_pitch_cells': 54, 'slides': 14,
+        'e2_configurations': 27, 'e4_pitch_cells': 54, 'slides': 15,
         'sha256': {name: hashlib.sha256((root/name).read_bytes()).hexdigest() for name in required},
         'limits': ['Does not verify slide or report rendering, cover information, rehearsal or Moodle submission.',
                    'Run pytest, run_sample and the notebook separately to verify execution.'],
