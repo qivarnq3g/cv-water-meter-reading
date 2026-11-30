@@ -7,7 +7,7 @@ Quang trình bày thách thức và cơ chế của phương pháp (slide 5), th
 | Slide | Phần nói của Quang | Thời lượng dự kiến |
 |---|---|---:|
 | 5 | Thách thức C, hạn chế F, cơ chế của P, nối về môn học | 90 giây |
-| Trả lời | Phúc trình bày slide 6 (E1) và slide 7 (E2) | |
+| Xen giữa | Phúc trình bày slide 6 (E1) và slide 7 (E2) | |
 | 8 | E3: bỏ các pha giữa hai chữ số | 60 giây |
 | 9 | E4: tăng pha lăn có kiểm soát tới khi gãy | 90 giây |
 | 10 | Đối chiếu bốn dự đoán viết trước thực nghiệm | 100 giây |
