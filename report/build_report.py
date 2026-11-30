@@ -1,4 +1,5 @@
 import argparse
+import copy
 import json
 import re
 import subprocess
@@ -14,6 +15,8 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 from docx.text.paragraph import Paragraph
+
+from uth_cover import apply_cover
 
 HERE = Path(__file__).resolve().parent
 FONT = "Times New Roman"
@@ -64,10 +67,10 @@ def configure_styles(doc):
         paragraph_format(styles[name], WD_ALIGN_PARAGRAPH.JUSTIFY, 1.5, 0, 6, Cm(1))
     paragraph_format(styles["Normal"], WD_ALIGN_PARAGRAPH.JUSTIFY, 1.5, 0, 6)
     paragraph_format(styles["Compact"], WD_ALIGN_PARAGRAPH.LEFT, 1.5, 0, 3)
-    sizes = {1: 14, 2: 13, 3: 13}
-    for level, size in sizes.items():
+    looks = {1: (14, True, False), 2: (13, True, False), 3: (13, True, True), 4: (13, False, True)}
+    for level, (size, bold, italic) in looks.items():
         style = styles[f"Heading {level}"]
-        set_font(style, size, bold=True, italic=False)
+        set_font(style, size, bold=bold, italic=italic)
         paragraph_format(style, WD_ALIGN_PARAGRAPH.LEFT, 1.15, 12 if level == 1 else 8, 6, Cm(0), True)
     set_font(styles["Image Caption"], 12, italic=False)
     paragraph_format(styles["Image Caption"], WD_ALIGN_PARAGRAPH.CENTER, 1.15, 3, 12, Cm(0))
@@ -92,8 +95,8 @@ def configure_styles(doc):
 
 def page_setup(section):
     section.page_width, section.page_height = Cm(21), Cm(29.7)
-    section.top_margin = section.bottom_margin = Cm(2)
-    section.left_margin, section.right_margin = Cm(3), Cm(2)
+    section.top_margin, section.bottom_margin = Cm(3.5), Cm(3)
+    section.left_margin, section.right_margin = Cm(3.5), Cm(2)
 
 
 def add_field(paragraph, instruction, placeholder=""):
@@ -142,7 +145,7 @@ def table_borders(table):
         tbl_pr.remove(look)
 
 
-def column_widths(table, total=9070):
+def column_widths(table, total=8787):
     count = len(table.columns)
     weights = [6.0] * count
     for row in table.rows:
@@ -237,82 +240,95 @@ def format_paragraphs(doc):
             previous = paragraph._p.getprevious()
             if previous is not None and previous.tag == qn("w:p"):
                 Paragraph(previous, paragraph._parent).paragraph_format.keep_with_next = True
-        elif text.startswith("Bảng ") and CAPTION.match(text):
-            fmt = paragraph.paragraph_format
-            fmt.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            fmt.first_line_indent = Cm(0)
-            fmt.keep_with_next = True
-            fmt.space_before = Pt(6)
-            for run in paragraph.runs:
-                run.font.size = Pt(12)
 
 
-def cover(doc, info):
-    body = doc.element.body
-    first = body[0]
-    created = []
+FRONT_HEADINGS = ("Danh mục các từ viết tắt", "Lời mở đầu")
+BREAK_BEFORE = re.compile(r"^(1|11|12)\. ")
 
-    def para(text="", size=13, bold=False, align=WD_ALIGN_PARAGRAPH.CENTER, after=0, before=0):
-        paragraph = doc.add_paragraph()
-        fmt = paragraph.paragraph_format
-        fmt.alignment = align
-        fmt.first_line_indent = Cm(0)
-        fmt.space_after = Pt(after)
-        fmt.space_before = Pt(before)
-        fmt.line_spacing = 1.15
-        if text:
-            run = paragraph.add_run(text)
-            run.font.size = Pt(size)
-            run.font.bold = bold
-        created.append(paragraph._p)
-        return paragraph
 
-    para(info["university"].upper(), 13, True)
-    para(info["faculty"].upper(), 13, True, after=6)
-    para("---o0o---", 12, after=60)
-    para("BÁO CÁO BÀI TẬP LỚN", 16, True, after=6)
-    para(f"Học phần: {info['course']}", 13, False, after=48)
-    para(info["title"].upper(), 18, True, after=60)
-    table = doc.add_table(rows=1 + len(info["members"]), cols=3)
-    table.alignment = WD_TABLE_ALIGNMENT.CENTER
-    table_borders(table)
-    for cell, text in zip(table.rows[0].cells, ("Họ và tên", "Mã số sinh viên", "Vai trò")):
-        cell.text = text
-        cell.paragraphs[0].runs[0].font.bold = True
-    for row, member in zip(table.rows[1:], info["members"]):
-        for cell, key in zip(row.cells, ("name", "id", "role")):
-            cell.text = member.get(key, "")
-    for row in table.rows:
-        for cell in row.cells:
-            for paragraph in cell.paragraphs:
-                paragraph.paragraph_format.first_line_indent = Cm(0)
-                paragraph.paragraph_format.line_spacing = 1.15
-                paragraph.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
-                for run in paragraph.runs:
-                    run.font.size = Pt(12)
-    created.append(table._tbl)
-    if info.get("lecturer"):
-        para(f"Giảng viên hướng dẫn: {info['lecturer']}", 13, before=24)
-    para(info["place_date"], 13, before=96)
-    end = para()
-    end.add_run().add_break(WD_BREAK.PAGE)
-    heading = para("Mục lục", 14, True, WD_ALIGN_PARAGRAPH.CENTER, after=12)
-    toc = para(align=WD_ALIGN_PARAGRAPH.LEFT)
-    add_field(toc, 'TOC \\o "1-2" \\h \\z \\u', "Cập nhật mục lục.")
-    for paragraph in doc.paragraphs:
-        if paragraph.style.name == "Heading 1":
+def plain_paragraph(text="", size=13, bold=False, align=WD_ALIGN_PARAGRAPH.CENTER, after=0, before=0, page_break=False):
+    paragraph = Paragraph(OxmlElement("w:p"), None)
+    fmt = paragraph.paragraph_format
+    fmt.alignment = align
+    fmt.first_line_indent = Cm(0)
+    fmt.space_after = Pt(after)
+    fmt.space_before = Pt(before)
+    fmt.line_spacing = 1.15
+    fmt.page_break_before = page_break
+    if text:
+        run = paragraph.add_run(text)
+        run.font.size = Pt(size)
+        run.font.bold = bold
+    return paragraph
+
+
+def toc_block(title, instruction, page_break=True):
+    heading = plain_paragraph(title, 14, True, after=12, page_break=page_break)
+    field = plain_paragraph(align=WD_ALIGN_PARAGRAPH.LEFT)
+    add_field(field, instruction, "Cập nhật danh mục.")
+    return [heading._p, field._p]
+
+
+def set_page_numbers(sect_pr, fmt):
+    for old in sect_pr.findall(qn("w:pgNumType")):
+        sect_pr.remove(old)
+    number = OxmlElement("w:pgNumType")
+    number.set(qn("w:fmt"), fmt)
+    number.set(qn("w:start"), "1")
+    cols = sect_pr.find(qn("w:cols"))
+    if cols is not None:
+        cols.addprevious(number)
+    else:
+        sect_pr.append(number)
+
+
+def front_matter(doc):
+    headings = [p for p in doc.paragraphs if p.style.name == "Heading 1"]
+    names = [p.text.strip() for p in headings]
+    for name in FRONT_HEADINGS:
+        if name not in names:
+            raise SystemExit(f"report.md needs a '# {name}' heading")
+    for paragraph in headings:
+        text = paragraph.text.strip()
+        for run in paragraph.runs:
+            run.text = run.text.upper()
+        if text in FRONT_HEADINGS:
+            paragraph.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        if text == FRONT_HEADINGS[0] or BREAK_BEFORE.match(text):
             paragraph.paragraph_format.page_break_before = True
-            break
-    for element in created:
-        first.addprevious(element)
+    abbreviations = headings[names.index(FRONT_HEADINGS[0])]
+    preface = headings[names.index(FRONT_HEADINGS[1])]
+    for element in toc_block("MỤC LỤC", r'TOC \o "1-3" \h \z \u', page_break=False):
+        abbreviations._p.addprevious(element)
+    lists = toc_block("DANH MỤC BẢNG", r'TOC \h \z \t "Table Caption,1"') + toc_block("DANH MỤC HÌNH", r'TOC \h \z \t "Image Caption,1"')
+    body_section = doc.sections[-1]
+    body_section.different_first_page_header_footer = False
+    footer = body_section.footer
+    footer.is_linked_to_previous = False
+    number = footer.paragraphs[0]
+    number.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    add_field(number, "PAGE", "1")
+    body_pr = body_section._sectPr
+    front_pr = copy.deepcopy(body_pr)
+    set_page_numbers(front_pr, "lowerRoman")
+    set_page_numbers(body_pr, "decimal")
+    for reference in body_pr.findall(qn("w:footerReference")):
+        body_pr.remove(reference)
+    breaker = OxmlElement("w:p")
+    breaker_pr = OxmlElement("w:pPr")
+    breaker_pr.append(front_pr)
+    breaker.append(breaker_pr)
+    for element in lists + [breaker]:
+        preface._p.addprevious(element)
 
 
-def footer_page_numbers(doc):
-    section = doc.sections[0]
-    section.different_first_page_header_footer = True
-    paragraph = section.footer.paragraphs[0]
-    paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    add_field(paragraph, "PAGE", "1")
+def caption_styles(doc):
+    table_caption = doc.styles["Table Caption"]
+    set_font(table_caption, 12, bold=False, italic=False)
+    paragraph_format(table_caption, WD_ALIGN_PARAGRAPH.CENTER, 1.15, 6, 6, Cm(0), True)
+    for paragraph in doc.paragraphs:
+        if paragraph.text.strip().startswith("Bảng ") and CAPTION.match(paragraph.text.strip()):
+            paragraph.style = table_caption
 
 
 def word_finish(docx_path, pdf_path):
@@ -324,7 +340,7 @@ $word.Visible = $false
 $word.DisplayAlerts = 0
 try {{
   $doc = $word.Documents.Open('{docx_path}')
-  foreach ($id in -20, -21) {{
+  foreach ($id in -20, -21, -22) {{
     $style = $doc.Styles.Item($id)
     $style.Font.Name = 'Times New Roman'
     $style.Font.Size = 12
@@ -376,12 +392,20 @@ def main():
             paragraph._p.getparent().remove(paragraph._p)
     format_tables(doc)
     format_paragraphs(doc)
-    info = json.loads(Path(args.cover).read_text(encoding="utf-8"))
-    cover(doc, info)
-    footer_page_numbers(doc)
+    caption_styles(doc)
+    front_matter(doc)
     final = out / "bao-cao.docx"
     doc.save(final)
     raw.unlink()
+    info = json.loads(Path(args.cover).read_text(encoding="utf-8"))
+    fields = [
+        ("BÁO CÁO ĐỀ TÀI", "BÁO CÁO BÀI TẬP LỚN"),
+        ("&lt;Tên đề tài&gt;", info["title"]),
+        ("Môn: tên môn", f"Môn: {info['subject']}"),
+        ("Mã lớp học phần: mã lớp học phần", f"Mã lớp học phần: {info['class_code']}"),
+        ("tháng &lt;thang&gt; năm 2025", info["month_year"]),
+    ]
+    apply_cover(final, HERE / "templates" / "uth-cover.docx", info["members"], fields)
     if not args.no_word:
         word_finish(str(final), str(out / "bao-cao.pdf"))
 

@@ -4,6 +4,22 @@ subtitle: "Báo cáo bài tập lớn học phần Xử lý ảnh và thị giá
 lang: vi-VN
 ---
 
+# Danh mục các từ viết tắt
+
+| Viết tắt | Tiếng Anh | Nghĩa |
+|---|---|---|
+| API | Application programming interface | Giao diện lập trình ứng dụng |
+| AUC | Area under the curve | Diện tích dưới đường cong ROC (receiver operating characteristic) |
+| CC0 | Creative Commons Zero | Giấy phép từ bỏ quyền tác giả, cho phép dùng dữ liệu tự do |
+| KTC | Confidence interval | Khoảng tin cậy |
+| NCC | Normalized cross-correlation | Tương quan chéo chuẩn hóa |
+
+# Lời mở đầu
+
+Báo cáo này trình bày bài tập lớn học phần Xử lý ảnh và thị giác máy tính của nhóm bốn sinh viên. Nhóm chọn bài toán đọc chỉ số đồng hồ nước bánh xe số từ ảnh, tập trung vào chữ số cuối khi bánh xe đang lăn và hai chữ số cùng hiện trong một ô.
+
+Báo cáo theo cấu trúc mười hai mục của đề bài: đặt vấn đề, dữ liệu, công trình liên quan, phân tích thách thức, cơ sở lý thuyết, phương pháp, thiết lập và kết quả bốn thí nghiệm E1 đến E4, thảo luận, kết luận, phụ lục và tài liệu tham khảo.
+
 # 1. Đặt vấn đề
 
 ## 1.1. Tác vụ và động lực thực tế
@@ -83,7 +99,7 @@ Bảng 2.3. Ba tầng lăn của tập đánh giá.
 | Nặng | $R \ge 2/3$ | 407 | 239 (58,7%) |
 | Tổng | | 2.000 | 355 (17,8%) |
 
-![Hình 2.1. Năm ảnh lấy ngẫu nhiên (seed 0) từ mỗi tầng của tập đánh giá, sắp theo điểm độ lăn R.](figures/fig-tiers.png){width=16cm}
+![Hình 2.1. Năm ảnh lấy ngẫu nhiên (seed 0) từ mỗi tầng của tập đánh giá, sắp theo điểm độ lăn R.](figures/fig-tiers.png){width=15cm}
 
 Thước đo có hai giới hạn đã biết. Khoảng trống bên trong một chữ số (hàng giữa của số 0 hoặc số 7) có thể bị nhận là khe; ảnh `test1780.jpg` có chữ số cuối gần đứng yên nhưng được xếp tầng nặng với $R = 0{,}81$. Tầng trung bình chiếm 57,8% tập đánh giá và chứa cả ảnh lăn ít lẫn ảnh lăn vừa. Vì vậy các tầng được hiểu là phân tầng theo thước đo ảnh, không phải pha lăn vật lý đo trực tiếp.
 
@@ -100,9 +116,9 @@ Bảng 3.1. Công trình liên quan và vị trí của nhóm.
 | Laroca và cộng sự [6] | Ba mạng nối tiếp định vị, nắn và nhận dạng; 96,98% cả chỉ số trên Copel-AMR | Cách phân tích từng thành phần với đầu vào và baseline cố định | Vùng đọc đã nắn sẵn; tập trung vào ô cuối |
 | Lewis [7] | Cách tính tương quan chéo chuẩn hóa nhanh | Điểm tương đồng NCC cho cả baseline và P | Mở rộng tập giả thuyết, không tối ưu cách tính |
 
-Zhao và cộng sự [4] kiểm chứng bộ dữ liệu bằng bốn mạng tích chập; DenseNet đạt độ chính xác 98,15%, và 99,80% khi cho phép sai một chữ số. Bảng kết quả của bài báo không tách theo mức độ lăn, nên các con số này chưa cho biết hiệu quả trên chữ số đang chuyển tiếp. Nhóm kế thừa dữ liệu, vùng đọc đã nắn và nhãn, và coi kết quả học sâu là bối cảnh tham khảo chứ không phải đối thủ so sánh, vì hai bên khác nhau về cách chia tập, tiền xử lý và thước đo.
+Bảng kết quả của Zhao và cộng sự [4] không tách theo mức độ lăn, nên độ chính xác 98,15% của DenseNet chưa cho biết hiệu quả trên chữ số đang chuyển tiếp. Nhóm coi kết quả học sâu là bối cảnh tham khảo chứ không phải đối thủ so sánh, vì hai bên khác nhau về cách chia tập, tiền xử lý và thước đo.
 
-Hong và cộng sự [5] là công trình gần nhất với thách thức C. Tác giả biểu diễn chữ số đang lăn bằng một phân bố xác suất tuần hoàn (circle probability distribution), xử lý được cả chuyển tiếp từ 9 sang 0. Trên bộ dữ liệu riêng 500 ảnh kiểm tra, cấu hình đầy đủ giảm tỉ lệ lỗi chữ số từ 24,32% xuống 3,79%; phép so sánh này gộp nhiều thành phần nên chưa tách riêng đóng góp của biểu diễn tuần hoàn. [5] đề xuất mô hình hóa vòng 0 đến 9 bằng một phân bố mà mạng phải học; nhóm giữ ý tưởng tuần hoàn nhưng sửa cách hiện thực thành một dải ảnh mẫu xếp theo thứ tự trên bánh xe, vì với so khớp mẫu, một dải liên tục cho phép tìm trực tiếp pha lăn bằng cực đại tương quan mà không cần dữ liệu huấn luyện theo từng pha.
+Hong và cộng sự [5] là công trình gần nhất với thách thức C. Tác giả biểu diễn chữ số đang lăn bằng một phân bố xác suất tuần hoàn (circle probability distribution), xử lý được cả chuyển tiếp từ 9 sang 0, và giảm tỉ lệ lỗi chữ số từ 24,32% xuống 3,79% trên 500 ảnh kiểm tra riêng; phép so sánh này gộp nhiều thành phần nên chưa tách riêng đóng góp của biểu diễn tuần hoàn. Nhóm giữ ý tưởng tuần hoàn nhưng hiện thực bằng một dải ảnh mẫu xếp theo thứ tự trên bánh xe, vì với so khớp mẫu, dải liên tục cho phép tìm trực tiếp pha lăn bằng cực đại tương quan mà không cần dữ liệu huấn luyện theo từng pha.
 
 Laroca và cộng sự [6] xây chuỗi ba mạng cho đồng hồ điện và báo cáo đóng góp của từng khâu: bỏ khâu nắn vùng đọc làm độ chính xác cả chỉ số giảm từ 96,98% xuống 95,43%. Nhóm vận dụng cách phân tích này ở thí nghiệm loại bỏ thành phần E3: giữ nguyên đầu vào và baseline, chỉ tắt đúng thành phần xử lý C. Hệ thống của [6] có cơ chế từ chối ảnh độ tin cậy thấp; phương pháp của nhóm trả kết quả cho mọi ảnh, nên mọi phép so với [6] phải nêu rõ phạm vi ảnh được tính.
 
@@ -191,23 +207,21 @@ Bốn dự đoán dưới đây được công bố trong kho mã ngày 14/11/20
 Pipeline gồm sáu bước. Bước 1 đến 4 dùng chung với baseline, nên mọi khác biệt giữa hai phương pháp chỉ đến từ bước 5 và 6.
 
 1. Đọc ảnh và chuẩn hướng. Ảnh được đọc ở mức xám và xoay 180° khi nhãn có cờ `reversed`. Lý do: hướng ảnh nằm ngoài thách thức C và được cố định bằng giả định thu hẹp.
-2. Cân bằng histogram trên toàn ảnh. Lý do: kéo giãn tương phản giúp nét chữ mảnh (số 1, số 7) không lẫn vào nền ở ảnh thiếu sáng. NCC vốn đã bất biến với độ sáng của từng ô, nhưng cân bằng histogram còn đưa các ảnh về cùng phân bố mức xám trước khi lấy trung bình để dựng mẫu.
+2. Cân bằng histogram trên toàn ảnh. Lý do: nét chữ mảnh (số 1, số 7) không lẫn vào nền ở ảnh thiếu sáng, và các ảnh có cùng phân bố mức xám trước khi lấy trung bình để dựng mẫu.
 3. Chia năm ô rộng bằng nhau, mỗi ô 40 × 60 điểm ảnh. Lý do: vùng đọc đã được nắn về hình chữ nhật chuẩn, nên chia đều đủ chính xác và sai lệch nhỏ được phép trượt ngang bù lại.
 4. Dựng mẫu chữ số. Mỗi mẫu là trung bình các ô mang chữ số đó ở bốn vị trí đầu của ảnh `dev_fit` không có cờ `half-word`. Lý do: bốn vị trí đầu hiếm khi lăn, nên mẫu trung bình gần với chữ số đứng yên; lấy trung bình trên hàng nghìn ô làm giảm nhiễu và vết bẩn của từng ảnh. Bốn chữ số đầu được đọc bằng baseline như cũ.
-5. Dựng dải tuần hoàn. Mỗi mẫu được co dọc về chiều cao $p$ rồi xếp nối theo thứ tự 0 đến 9, dải dài $10p$. Mỗi cửa sổ cao 60 hàng bắt đầu tại một hàng $y$ của dải, lấy chỉ số hàng theo modulo $10p$ để cửa sổ qua 9 tiếp tục sang 0. Với $p=58$, dải có 580 cửa sổ. Lý do: co mẫu về $p$ thay vì giữ chiều cao ô 60 làm khoảng cách giữa hai chữ số trên dải bằng bước bánh xe thật, đo được trên `dev_val` (chữ số cao khoảng 54 điểm ảnh, khe khoảng 4 điểm ảnh).
+5. Dựng dải tuần hoàn. Mỗi mẫu được co dọc về chiều cao $p$ rồi xếp nối theo thứ tự 0 đến 9, dải dài $10p$. Mỗi cửa sổ cao 60 hàng bắt đầu tại một hàng $y$ của dải, lấy chỉ số hàng theo modulo $10p$ để cửa sổ qua 9 tiếp tục sang 0. Với $p=58$, dải có 580 cửa sổ. Lý do: co mẫu về $p$ làm khoảng cách giữa hai chữ số trên dải bằng bước bánh xe thật đo trên `dev_val`.
 6. So khớp và giải mã ô cuối. Ô cuối được đệm biên ngang $s_x$ điểm ảnh và so với mọi cửa sổ ở mọi độ dời ngang trong $[-s_x, s_x]$. Cửa sổ có NCC lớn nhất cho $r$, và chữ số cuối là $\lfloor r+1-t\rfloor \bmod 10$. Lý do: tìm kiếm dọc là toàn bộ dải nên không cần bán kính trượt dọc; trượt ngang được giữ để bù sai lệch cắt ô như baseline.
 
 Hình 6.1(a) cho một đoạn dải cùng ba cửa sổ ở $r$ = 1,00, 1,25 và 1,50; cửa sổ ở $r$ = 1,50 chứa phần dưới của số 1 và phần trên của số 2, đúng hình ảnh của một ô đang lăn nửa bước. Hình 6.1(b) đặt ô cuối của ảnh H1 ở Hình 4.1 cạnh cửa sổ P chọn: P cho $r$ = 0,98 và đọc đúng chữ số 1, trong khi baseline đọc 7.
 
-![Hình 6.1. (a) Một đoạn dải tuần hoàn và ba cửa sổ; (b) ô cuối của test1656.jpg và cửa sổ khớp nhất.](figures/fig-strip.png){width=16cm}
+![Hình 6.1. (a) Một đoạn dải tuần hoàn và ba cửa sổ; (b) ô cuối của test1656.jpg và cửa sổ khớp nhất.](figures/fig-strip.png){width=15cm}
 
 Hình 6.2 cho ảnh trung gian sau từng bước trên một ảnh lăn nặng của `dev_val` (train1466.jpg, chỉ số 00065). Sau cân bằng histogram, nét chữ tách rõ khỏi nền. Ô cuối chứa phần dưới của số 4 và phần trên của số 5. Đường NCC theo vị trí cửa sổ có nhiều đỉnh phụ quanh 0,3 ở các chữ số khác; đỉnh lớn nhất 0,36 nằm ở $r$ = 4,53, tức cửa sổ giữa 4 và 5, và giải mã với $t$ = 0,4 ra chữ số 5, đúng nhãn. Khoảng cách giữa đỉnh đúng và các đỉnh phụ nhỏ, nên một thay đổi nhỏ của tham số có thể làm đỉnh phụ thắng (mục 8.1).
 
-![Hình 6.2. Ảnh trung gian của pipeline trên train1466.jpg (dev_val): (1) ảnh vùng đọc; (2), (3) cân bằng histogram và chia năm ô; ô cuối và cửa sổ khớp nhất; (4) đến (6) NCC của ô cuối theo vị trí cửa sổ trên dải. Ảnh được chọn theo quy tắc cố định: ảnh đầu tiên của dev_val, theo thứ tự tệp, thuộc tầng nặng mà $s_x$ = 2 đọc sai, $s_x$ = 6 đọc đúng và pha ước lượng lệch dưới 0,1 so với $R/2$.](figures/fig-pipeline.png){width=16cm}
+![Hình 6.2. Ảnh trung gian của pipeline trên train1466.jpg (dev_val): (1) ảnh vùng đọc; (2), (3) cân bằng histogram và chia năm ô; ô cuối và cửa sổ khớp nhất; (4) đến (6) NCC của ô cuối theo vị trí cửa sổ trên dải. Ảnh được chọn theo quy tắc cố định: ảnh đầu tiên của dev_val, theo thứ tự tệp, thuộc tầng nặng mà $s_x$ = 2 đọc sai, $s_x$ = 6 đọc đúng và pha ước lượng lệch dưới 0,1 so với $R/2$.](figures/fig-pipeline.png){width=15cm}
 
-Mỗi ô cuối cần $580\times(2s_x+1)$ phép tính NCC trên 2.400 điểm ảnh. Nhóm tính toàn bộ bằng một phép nhân ma trận giữa ngân hàng cửa sổ đã trừ trung bình và các mảnh ô đã trừ trung bình, thay cho 7.540 lần gọi hàm so khớp riêng lẻ.
-
-P có ba tham số: bước $p$, bán kính trượt ngang $s_x$ và ngưỡng $t$. Đặt cờ `enabled = False` thì P trở lại đúng baseline; đặt `continuous = False` thì dải chỉ giữ các cửa sổ cách tâm chữ số không quá $s_x$ hàng. Cờ thứ hai là công cụ của thí nghiệm loại bỏ thành phần E3.
+Mỗi ô cuối cần $580\times(2s_x+1)$ phép tính NCC, được gộp thành một phép nhân ma trận. P có ba tham số: bước $p$, bán kính trượt ngang $s_x$ và ngưỡng $t$. Đặt cờ `enabled = False` thì P trở lại đúng baseline; đặt `continuous = False` thì dải chỉ giữ các cửa sổ cách tâm chữ số không quá $s_x$ hàng. Cờ thứ hai là công cụ của thí nghiệm loại bỏ thành phần E3.
 
 # 7. Thiết lập thực nghiệm
 
@@ -227,23 +241,23 @@ E3 so ba phiên bản trên cùng 2.000 ảnh `eval`, cùng cấu hình đã ch�
 
 E4 làm nặng thách thức C có kiểm soát bằng ảnh lăn tổng hợp. Lấy ô cuối của một ảnh `dev_val` không có cờ `half-word` và có $R<0{,}21$ (khoảng 20% ảnh ít lăn nhất) làm chữ số $d$, ghép phía dưới ô của một ảnh khác mang chữ số $(d+1) \bmod 10$ sau khi chuẩn hóa độ sáng trung bình và độ lệch chuẩn của ô thứ hai theo ô thứ nhất, rồi cắt cửa sổ lệch $\varphi$ chiều cao ô. Quét $\varphi$ từ 0 đến 0,50 với bước 0,05 trên 165 cặp (seed 0), giữ nguyên bốn ô đầu. Thước đo là tỉ lệ đọc ra $d$ hoặc $(d+1) \bmod 10$; điểm gãy là pha đầu tiên có tỉ lệ dưới 50%. P được so với baseline có bán kính trượt dọc 2, 6 và 10 điểm ảnh để kiểm tra dự đoán 1. Dự đoán 4 được kiểm tra trên ảnh thật, bằng cách chia mỗi tầng theo việc chiều cao chữ số (đo trên bốn chữ số đầu) có lệch quá 9% so với trung vị hay không.
 
-Để tìm điểm gãy của P theo hướng dự đoán 4, E4 có thêm một phép quét trên ảnh tổng hợp. Ba ô đứng yên mang chữ số $d-1$, $d$ và $d+1$ được ghép thành một đoạn mặt bánh xe, co giãn dọc để bước thật bằng $p(1+m)$ với độ lệch $m$ từ -20% đến +20% (bước 5%), rồi cắt cửa sổ ở pha $\varphi$ từ 0 đến 0,5 (bước 0,1), trên 165 bộ ba ô (seed 0). Phép co giãn đổi cả bước lẫn chiều cao chữ số, giống khi đồng hồ có cỡ chữ khác hoặc ở xa, gần camera hơn. Ngoài tỉ lệ đọc ra $d$ hoặc $d+1$, nhóm theo dõi trung vị sai số pha và coi P mất khả năng định vị pha khi trung vị này vượt 0,25 chữ số. Mức 0,25 lấy từ chỉ số "sai số pha dưới 0,25" của phép quét pha đầu tiên, nhưng việc dùng nó làm tiêu chí gãy được quyết định sau khi xem kết quả phép quét đó, nên không phải tiêu chí định trước.
+Để tìm điểm gãy của P theo hướng dự đoán 4, E4 có thêm một phép quét trên ảnh tổng hợp. Ba ô đứng yên mang chữ số $d-1$, $d$ và $d+1$ được ghép thành một đoạn mặt bánh xe, co giãn dọc để bước thật bằng $p(1+m)$ với độ lệch $m$ từ -20% đến +20% (bước 5%), rồi cắt cửa sổ ở pha $\varphi$ từ 0 đến 0,5 (bước 0,1), trên 165 bộ ba ô (seed 0). Phép co giãn đổi cả bước lẫn chiều cao chữ số, giống đồng hồ có cỡ chữ khác. Ngoài tỉ lệ đọc ra $d$ hoặc $d+1$, nhóm coi P mất khả năng định vị pha khi trung vị sai số pha vượt 0,25 chữ số; mức này được chọn sau khi xem phép quét pha đầu tiên, nên không phải tiêu chí định trước.
 
 ## 7.4. Tái lập
 
-Mọi bước chạy từ năm lệnh trong kho mã (Phụ lục D), từ chia tập, phân tầng, E2, E1 đến E3 và E4. Ngày 22/11/2026 nhóm chạy lại toàn bộ chuỗi lệnh trên một bản sao sạch của kho với dữ liệu đầy đủ; mọi bảng số trong mục 8 được lấy từ các tệp kết quả của lần chạy đó và khớp với bản đã lưu trong kho.
+Mọi bước chạy từ năm lệnh trong kho mã (Phụ lục D). Ngày 22/11/2026 nhóm chạy lại toàn bộ chuỗi lệnh trên một bản sao sạch của kho; mọi bảng số trong mục 8 lấy từ lần chạy đó và khớp với bản đã lưu.
 
 # 8. Kết quả
 
 ## 8.1. E2: ảnh hưởng của tham số
 
-Hình 8.1 cho độ chính xác chữ số cuối trên `dev_val` của 27 cấu hình. Bán kính trượt ngang là tham số ảnh hưởng mạnh nhất: với $p$ = 58 và $t$ = 0,4, tăng $s_x$ từ 2 lên 6 điểm ảnh nâng độ chính xác từ 37,64% lên 45,41%, còn tăng tiếp lên 10 điểm ảnh giảm xuống 43,45%. Bán kính nhỏ không bù được sai lệch cắt ô; bán kính lớn mở thêm vị trí khớp nhầm sang vạch khung và ô bên cạnh, nhưng nhóm chưa kiểm chứng riêng cơ chế này. Bước $p$ và ngưỡng $t$ ảnh hưởng ít: cả chín tổ hợp $(p, t)$ với $s_x$ = 6 nằm trong khoảng 44,32% đến 45,41%. Ở tầng nặng, $p$ = 62 tốt hơn một chút (27,28% so với 25,89%), nhưng cấu hình vẫn chọn theo tiêu chí toàn `dev_val` đã định trước.
+Hình 8.1 cho độ chính xác chữ số cuối trên `dev_val` của 27 cấu hình. Bán kính trượt ngang là tham số ảnh hưởng mạnh nhất: với $p$ = 58 và $t$ = 0,4, tăng $s_x$ từ 2 lên 6 điểm ảnh nâng độ chính xác từ 37,64% lên 45,41%, còn tăng tiếp lên 10 điểm ảnh giảm xuống 43,45%. Bán kính nhỏ không bù được sai lệch cắt ô; bán kính lớn mở thêm vị trí khớp nhầm, nhưng nhóm chưa kiểm chứng riêng cơ chế này. Bước $p$ và ngưỡng $t$ ảnh hưởng ít: cả chín tổ hợp $(p, t)$ với $s_x$ = 6 nằm trong khoảng 44,32% đến 45,41%. Ở tầng nặng, $p$ = 62 tốt hơn một chút (27,28% so với 25,89%), nhưng cấu hình vẫn chọn theo tiêu chí định trước.
 
-![Hình 8.1. E2: độ chính xác chữ số cuối trên dev_val theo bước p, bán kính trượt ngang và ngưỡng t. Khung đỏ là cấu hình được chọn.](figures/fig-e2.png){width=16cm}
+![Hình 8.1. E2: độ chính xác chữ số cuối trên dev_val theo bước p, bán kính trượt ngang và ngưỡng t. Khung đỏ là cấu hình được chọn.](figures/fig-e2.png){width=15cm}
 
 Ngưỡng $t$ = 0,4 nằm ở biên dưới của lưới. Nhóm dò thêm trên `dev_val` với $p$ = 58, $s_x$ = 6: $t$ = 0,3 cho 45,20%, 0,2 cho 43,67% và 0,1 cho 37,64%, nên 0,4 là cực đại theo $t$ chứ không phải điểm cắt của lưới.
 
-Hình 8.2 đặt kết quả ảnh cạnh chỉ số cho ba giá trị của mỗi tham số, trên cùng ảnh của Hình 6.2 và giữ hai tham số còn lại ở cấu hình chốt. Với $s_x$ = 2, đỉnh ở $r\approx 4{,}5$ không còn cao nhất và cửa sổ ở $r$ = 7,07 thắng, phù hợp với giải thích trượt ngang không bù đủ sai lệch cắt ô. Với $s_x$ = 10, cửa sổ ở $r$ = 7,24 thắng với NCC 0,37, cao hơn đỉnh đúng 0,36: vùng trượt rộng hơn cho thêm cơ hội khớp nhầm. Với $p$ = 54, mẫu bị co thêm và cửa sổ ở $r$ = 7,28 thắng; $p$ = 58 và 62 cho cùng vị trí $r\approx 4{,}5$. Ngưỡng $t$ không đổi vị trí đỉnh mà chỉ đổi cách giải mã: $r$ = 4,53 cho chữ số 5 khi $t\le 0{,}5$ và chữ số 4 khi $t$ = 0,6. Một ảnh chỉ minh họa cơ chế; chiều hướng chung của từng tham số lấy từ chỉ số trên toàn `dev_val` ở Hình 8.1.
+Hình 8.2 đặt kết quả ảnh cạnh chỉ số cho ba giá trị của mỗi tham số, trên cùng ảnh của Hình 6.2. Với $s_x$ = 2 và $s_x$ = 10, một cửa sổ quanh $r\approx 7{,}1$ đến 7,2 thắng đỉnh đúng ở $r\approx 4{,}5$, khớp với hai giải thích trên; $p$ = 54 cũng làm đỉnh sai thắng. Ngưỡng $t$ không đổi vị trí đỉnh mà chỉ đổi cách giải mã: $r$ = 4,53 cho chữ số 5 khi $t\le 0{,}5$ và chữ số 4 khi $t$ = 0,6. Một ảnh chỉ minh họa cơ chế; chiều hướng chung lấy từ Hình 8.1.
 
 ![Hình 8.2. E2: ô cuối (trái) và cửa sổ khớp nhất (phải) của train1466.jpg với ba giá trị của mỗi tham số; dòng chữ ghi vị trí đỉnh r, chữ số đọc ra, NCC và độ chính xác chữ số cuối trên toàn dev_val của cấu hình đó. Xanh là đọc đúng, đỏ là đọc sai.](figures/fig-e2-params.png){width=15cm}
 
@@ -264,7 +278,7 @@ Hiệu tính bằng điểm phần trăm; KTC là khoảng tin cậy; $b$ là s�
 
 ![Hình 8.3. Độ chính xác chữ số cuối của baseline, P bỏ pha giữa hai chữ số (E3) và P đầy đủ theo tầng. Thanh lỗi là khoảng tin cậy 95% Wilson.](figures/fig-e1-e3.png){width=15cm}
 
-P cải thiện chữ số cuối 6,20 điểm phần trăm trên toàn tập. Mức tăng tập trung ở hai tầng có lăn: 7,61 điểm ở tầng trung bình và 8,11 điểm ở tầng nặng, cả hai có khoảng tin cậy không chứa 0 và McNemar $p<10^{-4}$. Ở tầng nhẹ, hiệu chỉ 0,69 điểm và không phân biệt được với 0 ($p$ = 0,78): chưa có bằng chứng cải thiện ở tầng nhẹ với mức ý nghĩa 0,05. Khoảng tin cậy chứa cả mức giảm và mức tăng nên phép thử chưa chứng minh tương đương hoặc không kém hơn. Độ chính xác cả chỉ số tăng từ 37,15% lên 42,10%. Trung bình bốn chữ số đầu giữ nguyên 89,91%, vì P chỉ thay bước đọc ô cuối.
+P cải thiện chữ số cuối 6,20 điểm phần trăm trên toàn tập, tập trung ở hai tầng có lăn, nơi khoảng tin cậy của hiệu không chứa 0. Ở tầng nhẹ, hiệu 0,69 điểm không phân biệt được với 0 ($p$ = 0,78): chưa có bằng chứng cải thiện với mức ý nghĩa 0,05. Khoảng tin cậy chứa cả mức giảm và mức tăng nên phép thử chưa chứng minh tương đương hoặc không kém hơn. Độ chính xác cả chỉ số tăng từ 37,15% lên 42,10%. Trung bình bốn chữ số đầu giữ nguyên 89,91%, vì P chỉ thay bước đọc ô cuối.
 
 Mức tăng vẫn chưa xóa được khoảng cách giữa các tầng: P đạt 28,75% ở tầng nặng, thấp hơn tầng nhẹ 36 điểm phần trăm. Mục 9 phân tích nguyên nhân.
 
@@ -287,19 +301,13 @@ Bảng 8.2. E4: tỉ lệ đọc ra d hoặc d + 1 trên 165 cặp tổng hợp.
 | 0,40 | 0,77 | 24,2% | 22,4% | 27,9% | 58,8% |
 | 0,50 | 0,85 | 25,5% | 20,0% | 19,4% | 56,4% |
 
-![Hình 8.4. E4: (a) tỉ lệ đọc ra d hoặc d + 1 theo pha lăn tổng hợp; đường chấm đỏ là ngưỡng gãy 50%. (b) Trung vị sai số pha của P.](figures/fig-e4.png){width=16cm}
+![Hình 8.4. E4: (a) tỉ lệ đọc ra d hoặc d + 1 theo pha lăn tổng hợp; đường chấm đỏ là ngưỡng gãy 50%. (b) Trung vị sai số pha của P.](figures/fig-e4.png){width=15cm}
 
-Hình 8.4(b) cho thấy một giới hạn của P mà độ chính xác không thể hiện: trung vị sai số định vị pha giữ quanh 0,08 chữ số tới $\varphi$ = 0,25, tăng lên 0,13 ở 0,30, 0,22 ở 0,35 và khoảng 0,7 ở 0,50. Ở vùng hai chữ số chia đôi ô, P vẫn đọc ra một trong hai chữ số kề nhau nhưng không còn biết chính xác cửa sổ đang ở đâu giữa chúng, nên ngưỡng $t$ quyết định nhiều hơn pha đo được.
+Hình 8.4(b) cho thấy một giới hạn của P mà độ chính xác không thể hiện: trung vị sai số định vị pha giữ quanh 0,08 chữ số tới $\varphi$ = 0,25, rồi tăng lên 0,22 ở 0,35, 0,32 ở 0,40 và 0,71 ở 0,50. Theo tiêu chí định trước (tỉ lệ đọc ra $d$ hoặc $d+1$ dưới 50%), P không gãy theo pha; theo tiêu chí định vị pha, P gãy ở $\varphi$ = 0,40. Ở vùng hai chữ số chia đôi ô, P vẫn đọc ra một trong hai chữ số kề nhau nhưng không còn biết chính xác cửa sổ đang ở đâu giữa chúng. Pha lớn nhất có thể là 0,5, nên không thể làm nặng thêm C theo $\varphi$. Phép quét này dùng chu kỳ 60 hàng, tức bước dài hơn $p$ khoảng 3%. Cột $R$ của Bảng 8.2 còn kiểm chứng thước đo độ lăn ở mục 2.4: $R$ tăng đơn điệu từ 0,18 lên 0,85 theo $\varphi$.
 
-Cột $R$ cho một kiểm chứng độc lập của thước đo độ lăn ở mục 2.4: trên ảnh tổng hợp, $R$ tăng đơn điệu từ 0,18 lên 0,85 khi $\varphi$ tăng từ 0 lên 0,50, gần với quan hệ $R\approx 2\varphi$ ở vùng giữa.
+Hình 8.5 cho phép quét lệch bước. Khi bước thật dài hơn $p$, vùng định vị được co dần từ phía pha lớn: điểm gãy định vị nằm giữa $\varphi$ = 0,4 và 0,5 khi $m$ = 0, ở 0,4 khi $m$ = +5% và ở 0,3 khi $m$ từ +10% trở lên, còn ở $\varphi\le 0{,}2$ trung vị sai số pha vẫn dưới 0,2 tới $m$ = +20%. Khi bước thật ngắn hơn, P định vị được ở mọi pha dưới 0,5 tới $m$ = -10%, rồi mất định vị ở cả pha 0 từ $m$ = -15%. Tỉ lệ đọc ra $d$ hoặc $d+1$ giảm chậm hơn nhiều, lần đầu dưới 50% ở $m$ = +15% ($\varphi$ = 0,4; 49,09%, KTC 95% Wilson từ 41,6% đến 56,7%) và $m$ = -20% ($\varphi$ = 0,2; 48,48%); với 165 bộ ba, các điểm này chưa phân biệt được với 50%.
 
-Theo tiêu chí định trước (tỉ lệ đọc ra $d$ hoặc $d+1$ dưới 50%), P không gãy theo pha khi bước khớp với dải. Pha lớn nhất có thể là 0,5, lúc hai chữ số chia đôi ô, nên không thể làm nặng thêm C theo $\varphi$. Theo tiêu chí định vị pha, P gãy ở $\varphi$ = 0,40: trung vị sai số pha tăng từ 0,22 ở 0,35 lên 0,32 ở 0,40 và 0,71 ở 0,50. Phép quét này dùng chu kỳ 60 hàng, tức bước dài hơn $p$ khoảng 3%.
-
-Hình 8.5 cho phép quét lệch bước. Khi bước thật dài hơn $p$, vùng định vị được co dần từ phía pha lớn: điểm gãy định vị nằm giữa $\varphi$ = 0,4 và 0,5 khi $m$ = 0, ở 0,4 khi $m$ = +5% và ở 0,3 khi $m$ từ +10% trở lên, trong khi ở $\varphi\le 0{,}2$ trung vị sai số pha vẫn dưới 0,2 tới $m$ = +20%. Khi bước thật ngắn hơn, P định vị được ở mọi pha dưới 0,5 tới $m$ = -10%, rồi mất định vị ở cả pha 0 từ $m$ = -15% và ở mọi pha khi $m$ = -20%. Tỉ lệ đọc ra $d$ hoặc $d+1$ giảm chậm hơn nhiều: lần đầu dưới 50% ở $m$ = +15% ($\varphi$ = 0,4; 49,09%, KTC 95% Wilson từ 41,6% đến 56,7%) và $m$ = -20% ($\varphi$ = 0,2; 48,48%). Với 165 bộ ba, các điểm sát 50% này chưa phân biệt được với 50%; điểm thấp nhất là $m$ = +20%, $\varphi$ = 0,5 với 43,64% (từ 36,3% đến 51,3%). Tiêu chí $d$ hoặc $d+1$ dễ đạt hơn tiêu chí định vị, vì một cửa sổ lệch gần một chữ số vẫn thường giải mã ra một trong hai chữ số kề nhau.
-
-![Hình 8.5. E4, quét lệch bước trên 165 bộ ba ô tổng hợp: (a) tỉ lệ đọc ra d hoặc d + 1 theo độ lệch bước, mỗi đường một pha; (b) trung vị sai số pha theo độ lệch bước và pha.](figures/fig-e4-pitch.png){width=16cm}
-
-Ngưỡng gãy quan sát được của P vì thế là: định vị pha gãy ở $\varphi$ khoảng 0,4 khi bước khớp, sớm dần về 0,3 khi bước thật dài hơn từ 10% trở lên, và gãy ở cả pha nhỏ khi bước thật ngắn hơn từ 15% trở lên; tỉ lệ đọc ra một trong hai chữ số chỉ xuống quanh 50% khi bước lệch từ 15% đến 20%.
+![Hình 8.5. E4, quét lệch bước trên 165 bộ ba ô tổng hợp: (a) tỉ lệ đọc ra d hoặc d + 1 theo độ lệch bước, mỗi đường một pha; (b) trung vị sai số pha theo độ lệch bước và pha.](figures/fig-e4-pitch.png){width=15cm}
 
 # 9. Thảo luận
 
@@ -316,13 +324,13 @@ Bảng 9.1. Kết quả kiểm chứng các dự đoán điểm gãy.
 | 3. Lỗi của P dồn quanh ngưỡng, phần lớn lệch một chữ số | Chỉ 25,2% lỗi ở tầng nặng lệch một chữ số; tầng nặng thấp hơn 31 đến 36 điểm | Sai |
 | 4. P gãy khi chiều cao chữ số lệch quá 9% | Ảnh thật: 38,9% ở 18 ảnh lệch so với 28,3% ở 389 ảnh còn lại, chưa kết luận. Ảnh tổng hợp: định vị pha gãy sớm dần ở pha lớn khi bước dài hơn 5% đến 10%, gãy cả pha nhỏ khi ngắn hơn 15% | Đúng một phần |
 
-Dự đoán 1 đúng về chiều: điểm gãy dời đều 0,10 mỗi khi $s$ tăng 4 điểm ảnh, so với $4/p\approx 0{,}07$ theo lập luận; chênh lệch này nằm trong một bước lưới 0,05. Nhưng vị trí tuyệt đối muộn hơn $s/p$ khoảng 0,07 đến 0,13. Lập luận ở mục 5.1 bỏ qua việc mẫu đúng vẫn thắng khi phần chồng lên nhau còn đủ lớn so với các mẫu khác, không cần chồng trọn. Số liệu khớp với $(s+w)/p$ khi $w\approx 5$, nhưng quan hệ này được rút ra sau khi xem kết quả nên chưa phải một dự đoán đã kiểm chứng.
+Dự đoán 1 đúng về chiều: điểm gãy dời đều 0,10 mỗi khi $s$ tăng 4 điểm ảnh, so với $4/p\approx 0{,}07$ theo lập luận; chênh lệch này nằm trong một bước lưới 0,05. Nhưng vị trí tuyệt đối muộn hơn $s/p$ khoảng 0,07 đến 0,13, vì mẫu đúng vẫn thắng khi phần chồng lên nhau còn đủ lớn, điều lập luận ở mục 5.1 bỏ qua. Số liệu khớp với $(s+w)/p$, nhưng quan hệ này rút ra sau khi xem kết quả nên chưa phải dự đoán đã kiểm chứng.
 
 Dự đoán 2 đúng trên ảnh tổng hợp, nơi chỉ pha lăn thay đổi. Trên ảnh thật, chênh lệch giữa tầng nhẹ và tầng trung bình của P (5,16 điểm) nhỏ hơn nhiều so với baseline (12,08 điểm), nhưng lớn hơn "vài điểm phần trăm" như đã dự đoán.
 
 Dự đoán 3 sai ở cả hai vế, và đây là phát hiện quan trọng nhất của thực nghiệm. Nếu lỗi của P chủ yếu do định vị pha quanh ngưỡng, phần lớn lỗi phải là chữ số kề bên. Thực tế chỉ 223 trong 911 lỗi chữ số cuối (24,5%) là lệch một chữ số, gần như bằng tỉ lệ của baseline (24,3%). E4 chỉ ra nguyên nhân: ngay ở $\varphi$ = 0, khi trung vị sai số pha chỉ 0,09 chữ số, một phần ba số cặp (33,3%) vẫn bị đọc ra một chữ số khác cả $d$ lẫn $d+1$. Lỗi chính của P vì thế là nhầm hình dạng chữ số, chung với baseline ở ảnh đứng yên, chứ không phải lỗi định vị pha. Mẫu trung bình bị nhòe và kiểu chữ khác nhau giữa các đồng hồ là những ứng viên cho nguyên nhân này; nhóm chưa kiểm chứng riêng từng ứng viên.
 
-Dự đoán 4 đúng một phần. Trên ảnh thật, chỉ 18 ảnh tầng nặng có chiều cao chữ số lệch quá 9% trung vị (56,5 điểm ảnh), và kết quả ở nhóm này còn ngược chiều dự đoán; với cỡ mẫu đó, khoảng tin cậy 95% Wilson của 38,9% là từ 20,3% đến 61,4%, chứa cả 28,3% của nhóm còn lại. Phép quét lệch bước ở mục 8.4 bù phần ảnh thật không đủ cho. Với bước dài hơn $p$, kết quả khớp cơ chế đã dự đoán: chỉ các pha lớn bị ảnh hưởng, và điểm gãy định vị dời từ khoảng 0,45 về 0,3 khi độ lệch tăng tới 10%, gần mức 9% đã dự đoán. Nhưng sự suy giảm diễn ra dần, không có ngưỡng sắc tại 9%. Với bước ngắn hơn, P chịu được tới -10% rồi gãy cả ở pha nhỏ, điều lập luận ở mục 5.4 không dự đoán. Một giải thích khả dĩ là khi co ô 15%, chữ số nhỏ hơn mẫu đủ để cửa sổ đúng thua các cửa sổ khác ngay cả khi không lăn; nhóm chưa tách riêng ảnh hưởng của cỡ chữ và của bước.
+Dự đoán 4 đúng một phần. Trên ảnh thật, chỉ 18 ảnh tầng nặng có chiều cao chữ số lệch quá 9% trung vị, và kết quả ở nhóm này còn ngược chiều dự đoán; khoảng tin cậy 95% Wilson của 38,9% là từ 20,3% đến 61,4%, chứa cả 28,3% của nhóm còn lại. Trên ảnh tổng hợp, với bước dài hơn $p$, chỉ các pha lớn bị ảnh hưởng và điểm gãy định vị dời từ khoảng 0,45 về 0,3 khi độ lệch tăng tới 10%, gần mức 9% đã dự đoán, nhưng suy giảm diễn ra dần, không có ngưỡng sắc. Với bước ngắn hơn, P gãy cả ở pha nhỏ từ -15%, điều mục 5.4 không dự đoán; có thể do chữ số co nhỏ hơn mẫu, nhóm chưa tách riêng ảnh hưởng của cỡ chữ và của bước.
 
 ## 9.2. Giả định vững nhất và yếu nhất
 
@@ -336,13 +344,13 @@ Nếu nới lỏng giả định hướng ảnh (không có cờ `reversed`), P 
 
 ## 9.3. Giới hạn của thực nghiệm
 
-Ảnh tổng hợp của E4 ghép hai ô từ hai đồng hồ khác nhau, dùng chu kỳ bằng chiều cao ô (60 hàng) thay vì bước bánh xe thật, và ô "đứng yên" vẫn có $R\approx 0{,}18$. Kết quả E4 vì thế chỉ cho biết cơ chế, không cho số liệu tuyệt đối. Kho ô đứng yên nhỏ ở một số chữ số (7 ảnh cho chữ số 7), nên 165 cặp lặp lại cùng một số ô. Các phép so trên ảnh thật đều dùng một lần chạy duy nhất trên `eval`; khoảng tin cậy ở mục 8 chỉ phản ánh dao động do lấy mẫu ảnh, không phản ánh dao động do chọn tham số. Phép tính coi ảnh là đơn vị quan sát độc lập; chưa có ID đồng hồ để điều chỉnh phụ thuộc giữa ảnh cùng đồng hồ. Các phép so theo tầng là phân tích bổ sung và chưa hiệu chỉnh nhiều kiểm định. Phép quét lệch bước co giãn cả ô nên đổi đồng thời bước và cỡ chữ; mỗi ô của lưới chỉ có 165 bộ ba, nên các tỉ lệ gần 50% có khoảng tin cậy rộng khoảng 8 điểm phần trăm mỗi phía.
+Ảnh tổng hợp của E4 ghép hai ô từ hai đồng hồ khác nhau, dùng chu kỳ bằng chiều cao ô (60 hàng) thay vì bước bánh xe thật, và ô "đứng yên" vẫn có $R\approx 0{,}18$. Kết quả E4 vì thế chỉ cho biết cơ chế, không cho số liệu tuyệt đối. Kho ô đứng yên nhỏ ở một số chữ số (7 ảnh cho chữ số 7), nên 165 cặp lặp lại cùng một số ô. Khoảng tin cậy ở mục 8 chỉ phản ánh dao động do lấy mẫu ảnh trong một lần chạy trên `eval`, không phản ánh dao động do chọn tham số, và coi ảnh là độc lập vì dữ liệu không có mã đồng hồ. Các phép so theo tầng chưa hiệu chỉnh nhiều kiểm định.
 
 # 10. Kết luận
 
 Nhóm xác định thách thức chính của việc đọc đồng hồ nước bánh xe số là chữ số cuối đang lăn, đo cường độ của nó trực tiếp trên ảnh bằng vị trí khe nền và chia tập đánh giá thành ba tầng. Baseline so khớp mẫu chữ số đứng yên giảm từ 64,07% ở tầng nhẹ xuống 20,64% ở tầng nặng, trong khi bốn chữ số đầu không giảm, cho thấy thách thức nằm ở ô cuối.
 
-Phương pháp đề xuất thay mười mẫu rời bằng một dải mẫu tuần hoàn mô phỏng mặt bánh xe, biến pha lăn từ nhiễu thành tham số được ước lượng. Trên 2.000 ảnh đánh giá, độ chính xác chữ số cuối tăng 6,20 điểm phần trăm (khoảng tin cậy 95% từ 4,42 đến 7,98), tập trung ở tầng trung bình (+7,61) và tầng nặng (+8,11), chưa có bằng chứng cải thiện ở tầng nhẹ với mức ý nghĩa 0,05. Thí nghiệm loại bỏ thành phần cho thấy gần như toàn bộ mức tăng đến từ các pha nằm giữa hai chữ số. Trên ảnh lăn tổng hợp, baseline gãy ở pha 0,10 đến 0,30 tùy bán kính trượt. Phương pháp đề xuất vẫn đọc ra một trong hai chữ số kề nhau ở mọi pha, nhưng mất khả năng định vị pha từ khoảng 0,4; điểm gãy này sớm hơn khi bước thật dài hơn bước của dải từ 10% trở lên, và lan ra mọi pha khi bước thật ngắn hơn từ 15% trở lên.
+Phương pháp đề xuất thay mười mẫu rời bằng một dải mẫu tuần hoàn mô phỏng mặt bánh xe, biến pha lăn từ nhiễu thành tham số được ước lượng. Trên 2.000 ảnh đánh giá, độ chính xác chữ số cuối tăng 6,20 điểm phần trăm (khoảng tin cậy 95% từ 4,42 đến 7,98), tập trung ở tầng trung bình (+7,61) và tầng nặng (+8,11), chưa có bằng chứng cải thiện ở tầng nhẹ với mức ý nghĩa 0,05. Gần như toàn bộ mức tăng đến từ các pha nằm giữa hai chữ số (E3). Trên ảnh lăn tổng hợp, baseline gãy ở pha 0,10 đến 0,30 tùy bán kính trượt, còn phương pháp đề xuất vẫn đọc ra một trong hai chữ số kề nhau ở mọi pha nhưng mất định vị pha từ khoảng 0,4, sớm hơn khi bước thật của bánh xe lệch khỏi bước của dải.
 
 Ba trong bốn dự đoán đúng một phần và một dự đoán sai. Dự đoán sai chỉ ra hướng đi tiếp: lỗi còn lại chủ yếu là nhầm hình dạng chữ số chứ không phải lỗi định vị pha. Ba hướng mở rộng theo thứ tự ưu tiên: (1) xác định chiều quay của bánh xe bằng chuỗi ảnh của cùng một đồng hồ hoặc bằng ảnh đã biết chiều; (2) thay mẫu trung bình bằng nhiều mẫu cho mỗi chữ số theo kiểu chữ, để giảm lỗi nhầm hình dạng; (3) ước lượng bước bánh xe riêng cho từng ảnh từ bốn chữ số đầu, thay cho một bước chung.
 

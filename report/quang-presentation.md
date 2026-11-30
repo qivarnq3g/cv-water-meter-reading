@@ -1,23 +1,22 @@
 # Phần trình bày của Quang
 
-Quang trình bày thách thức và cơ chế của phương pháp (slide 6), thí nghiệm loại bỏ thành phần E3 (slide 9), thí nghiệm điểm gãy E4 (slide 10) và phần đối chiếu dự đoán (slide 11). Đây là các phần Quang làm theo bảng phân công ở phụ lục A của báo cáo. Bản lời nói dưới đây khoảng 1.150 tiếng, đọc vừa phải mất khoảng sáu phút.
+Quang trình bày một khối liền từ slide 8 tới slide 11: thách thức và cơ chế của phương pháp (slide 8), thí nghiệm loại bỏ thành phần E3 (slide 9), thí nghiệm điểm gãy E4 (slide 10) và phần đối chiếu dự đoán (slide 11). Đây là các phần Quang làm theo bảng phân công ở phụ lục A của báo cáo. Bản lời nói dưới đây khoảng 1.150 tiếng, đọc vừa phải mất khoảng sáu phút.
 
 ## Mạch trình bày theo slide
 
 | Slide | Phần nói của Quang | Thời lượng dự kiến |
 |---|---|---:|
-| 6 | Thách thức C, hạn chế F, cơ chế của P, nối về môn học | 90 giây |
-| Xen giữa | Phúc trình bày slide 7 (E1) và slide 8 (E2) | |
+| 8 | Thách thức C, hạn chế F, cơ chế của P, nối về môn học | 90 giây |
 | 9 | E3: bỏ các pha giữa hai chữ số | 60 giây |
 | 10 | E4: tăng pha lăn có kiểm soát tới khi gãy | 90 giây |
 | 11 | Đối chiếu bốn dự đoán viết trước thực nghiệm | 100 giây |
 | Chuyển phần | Mời Tiên kết luận | 10 giây |
 
-Slide 5 của Phúc đã giới thiệu baseline (so mỗi ô với mười mẫu chữ số) và dải tuần hoàn. Slide 6 nói vì sao dải tuần hoàn đúng với thách thức, nên mở đầu bằng câu nối từ slide 5.
+Phúc nói ngay trước, từ slide 5 tới slide 7: baseline, dải tuần hoàn, E1 và E2. Slide 8 giải thích vì sao dải tuần hoàn thắng, nên mở đầu bằng câu nối từ kết quả E1. Phần hỏi đáp không chia người: ai nắm câu hỏi thì trả lời.
 
-## Lời nói cho slide 6
+## Lời nói cho slide 8
 
-“Phúc vừa giới thiệu hai cách đọc ô cuối. Em xin nói vì sao cách thứ hai đúng với khó khăn của bài toán.
+“Phúc vừa cho thấy dải tuần hoàn đọc tốt hơn baseline ở tầng lăn. Em xin giải thích vì sao.
 
 Thách thức của nhóm là chữ số cuối đang lăn. Khi bánh xe đang chuyển từ chữ số d sang d cộng 1, ô cửa sổ chỉ cho thấy nửa dưới của d, khe nền ở giữa và nửa trên của d cộng 1. Khung cửa sổ che mất một phần mỗi chữ số, nên đây là một dạng che khuất do chính đồng hồ tạo ra. Nhóm đo cường độ của nó bằng pha lăn, tức phần bánh xe đã quay qua: pha 0 là chữ số nằm giữa ô, pha 0,5 là hai chữ số chia đôi ô.
 
@@ -29,7 +28,7 @@ Phương pháp dựa trên hai nội dung của môn học: so khớp mẫu bằ
 
 Nhóm cố định ba điều bằng giả định: vùng đọc đã được cắt và nắn phẳng, hướng ảnh biết trước, và chỉ xét đồng hồ năm chữ số. Ánh sáng, độ mờ và vết bẩn được giữ nguyên như ảnh thật.
 
-Tiếp theo, Phúc trình bày bằng chứng thách thức này có thật trên ảnh của bộ dữ liệu.”
+Nếu cơ chế này đúng, bỏ các cửa sổ nằm giữa hai chữ số thì mức tăng phải mất. Thí nghiệm E3 kiểm tra đúng điều đó.”
 
 ## Lời nói cho slide 9
 
