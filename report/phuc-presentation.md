@@ -1,27 +1,31 @@
 # Phần trình bày của Phúc
 
-Phúc trình bày cách phân tầng độ lăn, chứng cứ E1 và khảo sát E2. Bản lời nói dưới đây dự kiến khoảng bốn phút, để nhóm dùng khi tập ngày 24/11. Thời lượng và việc giao slide là đề xuất để nhóm chốt, chưa thay cho phân công người nói của cả nhóm.
+Phúc trình bày phương pháp, chứng cứ E1 và khảo sát E2 (slide 4, 6, 7). Phân công chốt trong nhóm ngày 28/11 theo bộ 14 slide cũ (Tường 1, 2, 3; Phúc 4, 5, 6), cập nhật ngày 30/11 khi thêm slide 5 về cơ chế: Tường 1, 2, 3; Phúc 4, 6, 7; Quang 5, 8, 9, 10; Tiên 11. Bản lời nói dưới đây dự kiến khoảng bốn phút.
 
 ## Mạch trình bày theo slide
 
 | Slide | Phần nói của Phúc | Thời lượng dự kiến |
 |---|---|---:|
-| 3 | Dữ liệu, thước đo và ba tầng | 60 giây |
+| 4 | Baseline và dải tuần hoàn | 45 giây |
 | 6 | E1 và kết quả trên ảnh thật | 90 giây |
 | 7 | E2 và cấu hình chọn trên dev_val | 60 giây |
-| Chuyển phần | Giới thiệu mục đích E3/E4 cho người tiếp theo | 30 giây |
+| Chuyển phần | Giới thiệu mục đích E3/E4 cho Quang | 30 giây |
 
-Bộ slide hiện có 15 trang: mười một slide chính từ 1 tới 11 (slide 5 về thách thức và cơ chế được thêm ngày 30/11), bốn slide dự phòng từ 12 tới 15. Phần Phúc dùng slide 3, 6, 7. Slide 7 là bảng màu chín cấu hình tại ngưỡng 0,4, còn việc dò thêm ngưỡng dưới 0,4 nằm ở slide dự phòng 14.
+Bộ slide hiện có 15 trang: mười một slide chính từ 1 tới 11 (slide 5 về thách thức và cơ chế được thêm ngày 30/11), bốn slide dự phòng từ 12 tới 15. Phần Phúc dùng slide 4, 6, 7; slide 3 về dữ liệu và phân tầng do Tường trình bày, slide 5 về thách thức và cơ chế do Quang trình bày (lời nói trong ghi chú slide 5). Slide 7 là bảng màu chín cấu hình tại ngưỡng 0,4, còn việc dò thêm ngưỡng dưới 0,4 nằm ở slide dự phòng 14.
 
 Nguồn slide: [PR #30](https://github.com/qivarnq3g/cv-water-meter-reading/pull/30). Notebook đầy đủ E1 tới E4 ở [`notebooks/phuc_experiments.ipynb`](../notebooks/phuc_experiments.ipynb). Các bảng gốc đã có trên main.
 
-## Lời nói cho slide 3
+## Lời nói cho slide 3 (Tường trình bày, giữ để tham khảo)
 
 “Phần thực nghiệm dùng ảnh vùng hiển thị đồng hồ năm chữ số, kích thước 60 nhân 200. Nhóm giữ nguyên tập test gốc gồm 2.000 ảnh để đánh giá. Tập train chia thành 9.577 ảnh dựng mẫu và 2.290 ảnh chọn tham số. Trong tập dựng mẫu, nhóm chỉ lấy 6.178 ảnh không có cờ half-word, và chỉ lấy bốn ô đầu để tạo mẫu chữ số.
 
 Để đo mức độ lăn, nhóm tìm khe nền sáng trong ô cuối qua phân bố mực theo hàng. Khe càng gần giữa ô thì điểm độ lăn càng cao. Hai ngưỡng cố định một phần ba và hai phần ba chia tập đánh giá thành 437 ảnh nhẹ, 1.156 ảnh trung bình và 407 ảnh nặng. Cờ half-word là nhãn tham khảo riêng, không phải tiêu chí trực tiếp chia ba tầng.
 
 Cách đo vẫn có thể nhầm khoảng trống bên trong chữ số thành khe. Vì thế nhóm báo cáo giới hạn này và kiểm tra thêm bằng ảnh lăn tổng hợp ở E4.”
+
+## Lời nói cho slide 4
+
+“Baseline chia vùng đọc thành năm ô, rồi so mỗi ô với mười mẫu chữ số bằng tương quan chéo chuẩn hóa NCC và lấy mẫu khớp nhất. Phương pháp của nhóm giữ nguyên cách đọc bốn ô đầu. Riêng ô cuối, nhóm xếp mười mẫu thành một dải theo đúng thứ tự trên bánh xe, từ 0 tới 9 rồi nối vòng, và trượt một cửa sổ trên dải để tìm đoạn khớp nhất. Vị trí đỉnh NCC cho biết pha lăn, và một ngưỡng pha quyết định chữ số đọc ra.”
 
 ## Lời nói cho slide 6
 
