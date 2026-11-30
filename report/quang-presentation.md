@@ -1,21 +1,21 @@
 # Phần trình bày của Quang
 
-Quang trình bày thách thức và cơ chế của phương pháp (slide 5), thí nghiệm loại bỏ thành phần E3 (slide 8), thí nghiệm điểm gãy E4 (slide 9) và phần đối chiếu dự đoán (slide 10). Đây là các phần Quang làm theo bảng phân công ở phụ lục A của báo cáo. Bản lời nói dưới đây khoảng 1.150 tiếng, đọc vừa phải mất khoảng sáu phút.
+Quang trình bày thách thức và cơ chế của phương pháp (slide 6), thí nghiệm loại bỏ thành phần E3 (slide 9), thí nghiệm điểm gãy E4 (slide 10) và phần đối chiếu dự đoán (slide 11). Đây là các phần Quang làm theo bảng phân công ở phụ lục A của báo cáo. Bản lời nói dưới đây khoảng 1.150 tiếng, đọc vừa phải mất khoảng sáu phút.
 
 ## Mạch trình bày theo slide
 
 | Slide | Phần nói của Quang | Thời lượng dự kiến |
 |---|---|---:|
-| 5 | Thách thức C, hạn chế F, cơ chế của P, nối về môn học | 90 giây |
-| Xen giữa | Phúc trình bày slide 6 (E1) và slide 7 (E2) | |
-| 8 | E3: bỏ các pha giữa hai chữ số | 60 giây |
-| 9 | E4: tăng pha lăn có kiểm soát tới khi gãy | 90 giây |
-| 10 | Đối chiếu bốn dự đoán viết trước thực nghiệm | 100 giây |
+| 6 | Thách thức C, hạn chế F, cơ chế của P, nối về môn học | 90 giây |
+| Xen giữa | Phúc trình bày slide 7 (E1) và slide 8 (E2) | |
+| 9 | E3: bỏ các pha giữa hai chữ số | 60 giây |
+| 10 | E4: tăng pha lăn có kiểm soát tới khi gãy | 90 giây |
+| 11 | Đối chiếu bốn dự đoán viết trước thực nghiệm | 100 giây |
 | Chuyển phần | Mời Tiên kết luận | 10 giây |
 
-Slide 4 của Phúc đã giới thiệu baseline (so mỗi ô với mười mẫu chữ số) và dải tuần hoàn. Slide 5 nói vì sao dải tuần hoàn đúng với thách thức, nên mở đầu bằng câu nối từ slide 4.
+Slide 5 của Phúc đã giới thiệu baseline (so mỗi ô với mười mẫu chữ số) và dải tuần hoàn. Slide 6 nói vì sao dải tuần hoàn đúng với thách thức, nên mở đầu bằng câu nối từ slide 5.
 
-## Lời nói cho slide 5
+## Lời nói cho slide 6
 
 “Phúc vừa giới thiệu hai cách đọc ô cuối. Em xin nói vì sao cách thứ hai đúng với khó khăn của bài toán.
 
@@ -31,7 +31,7 @@ Nhóm cố định ba điều bằng giả định: vùng đọc đã được c
 
 Tiếp theo, Phúc trình bày bằng chứng thách thức này có thật trên ảnh của bộ dữ liệu.”
 
-## Lời nói cho slide 8
+## Lời nói cho slide 9
 
 “Thí nghiệm E3 trả lời câu hỏi: mức tăng có thật sự đến từ phần được thiết kế cho ô đang lăn hay không. Nhóm giữ nguyên toàn bộ phương pháp và cấu hình, chỉ bỏ các cửa sổ nằm giữa hai chữ số trên dải. Khi đó phương pháp chỉ còn các cửa sổ gần tâm chữ số, tức gần giống mười mẫu rời của baseline.
 
@@ -39,15 +39,15 @@ Kết quả gần như trở về baseline. Ở tầng lăn nặng, độ chính
 
 Nghĩa là trong 6,20 điểm phần trăm tăng thêm, khoảng 5,5 điểm đến từ chính các pha giữa hai chữ số. Phần thay đổi phụ như cách co mẫu hay cách giải mã chỉ đóng góp khoảng 0,7 điểm. Thành phần nhắm vào thách thức là thành phần đang chịu lực.”
 
-## Lời nói cho slide 9
+## Lời nói cho slide 10
 
 “Thí nghiệm E4 tăng dần cường độ thách thức một cách có kiểm soát để tìm điểm gãy. Ảnh thật không cho biết chính xác pha lăn, nên nhóm tạo ảnh lăn tổng hợp: ghép nửa dưới của một ô chữ số d đứng yên với nửa trên của ô chữ số d cộng 1, ở các pha từ 0 đến 0,5. Có 165 cặp ô lấy từ tập phát triển. Tiêu chí gãy định trước là tỉ lệ đọc ra d hoặc d cộng 1 xuống dưới 50%.
 
 Đường màu nâu là baseline được phép trượt mẫu lên xuống 6 điểm ảnh. Nó gãy ở pha 0,20 với 47,27%, và gãy sớm hay muộn theo bán kính trượt: 0,10, 0,20 và 0,30 khi bán kính là 2, 6 và 10 điểm ảnh. Đường màu xanh là dải tuần hoàn: nó giữ trong khoảng 56 đến 70% suốt dải pha, không xuống dưới 50% ở pha nào.
 
-Pha lớn nhất có thể là 0,5, nên không thể làm nặng thêm theo pha. Nhóm làm nặng thêm theo một chiều khác: cho bước bánh xe thật lệch khỏi bước của dải. Khi đó phương pháp bắt đầu gãy. Độ chính xác định vị pha gãy ở pha khoảng 0,4 khi bước khớp, sớm dần về 0,3 khi bước thật dài hơn từ 10%, và gãy ở cả pha nhỏ khi bước thật ngắn hơn từ 15%. Sai số định vị pha theo từng pha nằm ở slide dự phòng 15; phép quét lệch bước nằm ở mục 8.4 của báo cáo.”
+Pha lớn nhất có thể là 0,5, nên không thể làm nặng thêm theo pha. Nhóm làm nặng thêm theo một chiều khác: cho bước bánh xe thật lệch khỏi bước của dải. Khi đó phương pháp bắt đầu gãy. Độ chính xác định vị pha gãy ở pha khoảng 0,4 khi bước khớp, sớm dần về 0,3 khi bước thật dài hơn từ 10%, và gãy ở cả pha nhỏ khi bước thật ngắn hơn từ 15%. Sai số định vị pha theo từng pha nằm ở slide dự phòng 16; phép quét lệch bước nằm ở mục 8.4 của báo cáo.”
 
-## Lời nói cho slide 10
+## Lời nói cho slide 11
 
 “Trước khi cài đặt, nhóm đã viết bốn dự đoán về nơi các phương pháp sẽ gãy. Bảng này đối chiếu từng dự đoán với kết quả.
 
@@ -64,8 +64,8 @@ Mời Tiên tổng kết kết quả của nhóm.”
 ## Câu hỏi có thể gặp
 
 1. Vì sao không dùng mạng học sâu? Đề yêu cầu kỹ thuật nối được về nền tảng môn học; nhóm chọn so khớp mẫu để lập luận được cơ chế và dự đoán điểm gãy. Công trình dùng học sâu cho bài này được nêu ở mục 3 của báo cáo.
-2. Phương pháp có biết chiều quay của bánh xe không? Chưa. Dải xếp xuôi và xếp ngược khớp gần như bằng nhau trên 836 ảnh đang lăn của tập phát triển (tương quan trung bình 0,420 và 0,421). Đây là giả định yếu nhất; slide dự phòng 12.
-3. Ảnh tổng hợp có đại diện cho ảnh thật không? Chỉ cho biết cơ chế, không cho số tuyệt đối: hai nửa có thể đến từ hai đồng hồ khác nhau, và chu kỳ ghép cố định 60 hàng. Slide dự phòng 13.
+2. Phương pháp có biết chiều quay của bánh xe không? Chưa. Dải xếp xuôi và xếp ngược khớp gần như bằng nhau trên 836 ảnh đang lăn của tập phát triển (tương quan trung bình 0,420 và 0,421). Đây là giả định yếu nhất; slide dự phòng 13.
+3. Ảnh tổng hợp có đại diện cho ảnh thật không? Chỉ cho biết cơ chế, không cho số tuyệt đối: hai nửa có thể đến từ hai đồng hồ khác nhau, và chu kỳ ghép cố định 60 hàng. Slide dự phòng 14.
 4. Vì sao tầng nặng vẫn chỉ 28,75%? Vì lỗi chính là nhầm hình dạng chữ số (dự đoán 3), không phải lỗi pha. Mẫu trung bình bị nhòe và kiểu chữ khác nhau giữa các đồng hồ là hai ứng viên, nhóm chưa kiểm chứng riêng.
 5. Tham số có bị chọn trên tập đánh giá không? Không. Mọi tham số chọn trên tập phát triển; tập đánh giá chạy một lần cho cấu hình đã chốt.
 6. Mức tăng có ý nghĩa thống kê không? Toàn tập +6,20 điểm, khoảng tin cậy 95% từ 4,42 đến 7,98, kiểm định McNemar p khoảng 1,1 nhân 10 mũ trừ 11. Tầng nhẹ +0,69 điểm, p khoảng 0,78, chưa có bằng chứng cải thiện.
