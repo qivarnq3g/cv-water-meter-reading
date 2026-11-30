@@ -1,6 +1,6 @@
 # Phần trình bày của Quang
 
-Quang trình bày thách thức và cơ chế của phương pháp (slide 5), thí nghiệm loại bỏ thành phần E3 (slide 8), thí nghiệm điểm gãy E4 (slide 9) và phần đối chiếu dự đoán (slide 10). Đây là các phần Quang làm theo bảng phân công ở phụ lục A của báo cáo. Bản lời nói dưới đây dự kiến khoảng năm phút.
+Quang trình bày thách thức và cơ chế của phương pháp (slide 5), thí nghiệm loại bỏ thành phần E3 (slide 8), thí nghiệm điểm gãy E4 (slide 9) và phần đối chiếu dự đoán (slide 10). Đây là các phần Quang làm theo bảng phân công ở phụ lục A của báo cáo. Bản lời nói dưới đây khoảng 1.150 tiếng, đọc vừa phải mất khoảng sáu phút.
 
 ## Mạch trình bày theo slide
 
