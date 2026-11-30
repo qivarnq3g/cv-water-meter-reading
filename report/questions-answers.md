@@ -91,7 +91,7 @@ Kết quả gợi ý kiểm tra mẫu bị nhòe và khác kiểu chữ, chiều
 
 ## Slide dự phòng khi trả lời
 
-Đối chiếu bản 14 slide của PR #30 tại commit `1da0593`: slide 11 về chiều quay, slide 12 về giới hạn ảnh tổng hợp, slide 13 về ngưỡng 0,4 và slide 14 về sai số pha. Mười slide chính giữ số 1 tới 10. Kiểm lại số slide nếu nhóm chỉnh cấu trúc trước buổi bảo vệ.
+Bộ slide hiện có 16 trang: slide 13 về chiều quay, slide 14 về giới hạn ảnh tổng hợp, slide 15 về ngưỡng 0,4 và slide 16 về sai số pha. Mười hai slide chính từ 1 tới 12; slide 3 tổng quan bộ dữ liệu, slide 8 nêu thách thức C, hạn chế F, cơ chế của P và nối về môn học. Kiểm lại số slide nếu nhóm chỉnh cấu trúc trước buổi bảo vệ.
 
 ## 20 Kết quả E4 bổ sung thay đổi kết luận gì
 
